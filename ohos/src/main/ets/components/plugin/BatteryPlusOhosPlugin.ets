@@ -93,13 +93,13 @@ class BatteryChargingStreamHandler implements StreamHandler {
 
   private events: EventSink | null = null;
   private subscribeInfo: commonEventManager.CommonEventSubscribeInfo = {
-    events: ["COMMON_EVENT_BATTERY_CHANGED"]
+    events: [commonEventManager.Support.COMMON_EVENT_BATTERY_CHANGED]
   };
   private subscriber: commonEventManager.CommonEventSubscriber | null = null;
 
   unregister(): void {
     if (this.subscriber != null) {
-      commonEventManager.unsubscribe(this.subscriber, this.onBatteryChanged);
+      commonEventManager.unsubscribe(this.subscriber);
       this.subscriber = null;
     }
   }
